@@ -6,7 +6,7 @@ Reusable Codex skills published by CherryIce.
 
 | Skill | Description | Invocation |
 | --- | --- | --- |
-| `app-product-factory` | Evidence-based product research, differentiation, Flutter MVP delivery, functional review, and App Store preflight | `$app-product-factory` |
+| `app-product-factory` | Continuous product planning, interactive prototypes, confirmation/revision loops, Flutter delivery, and evidence-based review | `$app-product-factory` |
 | `app-store-release-kit` | App Store and Google Play listing assets, real-app screenshots, and bilingual website and privacy drafts for one app | `$app-store-release-kit` |
 | `post-build-cleanup` | Remove disposable project build caches after validation while preserving source, dependencies, deliverables, and evidence | `$post-build-cleanup` |
 | `figma-design-doc` | Turn selected Figma designs into a grouped Word link directory using a supplied reference or the bundled template, then audit page, state, version, and link coverage | `$figma-design-doc` |
@@ -32,7 +32,8 @@ https://github.com/CherryIce/Skills/tree/main/skills/figma-design-doc
 ```
 
 The installed skill becomes available on the next turn. `app-product-factory` is
-explicit-only, so invoke it with `$app-product-factory`. Invoke the release kit with
+explicit-only to start: invoke it once with `$app-product-factory`, then continue
+the same chat with confirmations or revisions through final delivery. Invoke the release kit with
 `$app-store-release-kit` when you want release materials for a named app.
 `post-build-cleanup` allows implicit invocation for matching build/validation tasks;
 you can also invoke it explicitly with `$post-build-cleanup`.
@@ -59,17 +60,40 @@ python3 ~/.codex/skills/.system/skill-installer/scripts/install-skill-from-githu
   --path skills/figma-design-doc
 ```
 
-To install the immutable `v1.9.0` release instead of the latest `main` branch,
-add `--ref v1.9.0` to any command. For example:
+To install the immutable `v1.10.0` release instead of the latest `main` branch,
+add `--ref v1.10.0` to any command. For example:
 
 ```bash
 python3 ~/.codex/skills/.system/skill-installer/scripts/install-skill-from-github.py \
   --repo CherryIce/Skills \
-  --ref v1.9.0 \
-  --path skills/figma-design-doc
+  --ref v1.10.0 \
+  --path skills/app-product-factory
 ```
 
 The installer refuses to overwrite an existing skill directory. Back up and remove or rename an older installation before reinstalling.
+
+## App Product Factory continuous workflow
+
+Start once, then keep product planning, interactive previews, real implementation,
+and review in the same chat. After each stage artifact, the agent offers two
+choices: confirm the current version and enter the named next task, or revise the
+current stage. An affirmative starts that task directly. Other feedback revises
+the current artifact; a qualified approval such as “yes, but change this first”
+requires revision before advancing. Final-product review offers acceptance or
+further edits, and acceptance completes the workflow.
+
+The `prototype` scope records real, demo, and disconnected capabilities separately
+from verification results. It does not require a Web prototype, a Flutter rewrite,
+or native branding work outside the selected deliverable.
+
+`docs/factory/WORKFLOW_STATE.json` retains the delivery target, stage, artifact
+revision, decisions, unresolved work, and pending confirmation. The generator
+preserves existing state even under `--force`. The Coordinator maintains these
+records from actual user replies; they are not an automatic state machine or a
+guarantee that the host keeps an execution running indefinitely. Supported input
+and wait tools keep a stage pending, and checkpoints support same-chat recovery
+after interruption or context compaction. Unspecified external actions still
+require concrete authorization.
 
 ## Example
 

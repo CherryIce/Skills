@@ -2,6 +2,8 @@
 
 The Functional Reviewer remains read-only and reviews the approved PRD, implementation, tests, and runtime evidence.
 
+Apply the checklist to the agreed deliverable. For a prototype, review the paths and declared fidelity in [prototype-delivery.md](prototype-delivery.md), separating real/demo/not-connected capabilities from their verification results. Do not require unrequested native branding, installation, remote services, or store evidence to pass an interaction-only preview. Missing an agreed interaction or misrepresenting a demo is still a finding.
+
 ## Findings format
 
 Lead with findings ordered by severity:

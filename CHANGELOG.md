@@ -1,5 +1,15 @@
 # Changelog
 
+## v1.10.0 — 2026-11-05
+
+- Upgrade `app-product-factory` from one-turn activation to a continuous same-chat product workflow through accepted final delivery, with explicit pause/cancel handling.
+- Add binary confirmation/revision handoffs after stage artifacts; valid confirmation starts the named next task immediately, while other feedback revises the current version. Qualified approvals and stale version responses do not advance the workflow.
+- Add a dedicated `prototype` scope, plan-to-making handoff, and prototype capability/review template; distinguish real/demo/disconnected implementation from verification results.
+- Add `WORKFLOW_STATE.json` checkpoints for the delivery target, current stage, artifact version, decisions, open work, and pending transition. Preserve existing state in every scope, including document generation with `--force`.
+- Keep the existing originality, Flutter MVP, native first-run, iOS export-compliance, evidence-layer, and external-action boundaries; clarify that existing products and interaction-only previews do not require unrelated branding work.
+- Verify 20 skill behavior tests, skill structure and references, and nine read-only interaction scenarios. Confirmation routing and checkpoint updates remain Coordinator responsibilities; scenario review is not live host input/wait validation.
+- Publish the updated skill ZIP and SHA-256 manifest. Other skills remain unchanged from v1.9.0; `app-product-factory` was last changed in v1.6.0.
+
 ## v1.9.0 — 2026-10-24
 
 - Publish `figma-design-doc` for grouped Word directories of selected Figma pages, states, theme/language versions, and development annotations.

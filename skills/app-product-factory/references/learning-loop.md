@@ -1,10 +1,10 @@
 # Evidence-based learning loop
 
-This is a project-workflow retrospective, not model training or automatic self-modification. Run it at the requested stopping point, including a blocked attempt. Keep product/release verdicts and evidence limits unchanged.
+This is a project-workflow retrospective, not model training or automatic self-modification. Keep stage observations in the active checkpoint and artifacts; prepare the retrospective for final delivery or a genuinely blocked attempt. Follow [continuous-interaction.md](continuous-interaction.md): a completed stage or retrospective does not end a pending confirmation. Keep product/release verdicts and evidence limits unchanged.
 
 ## Record one run
 
-When project documentation writes are authorized, complete the scaffold at `docs/factory/RETROSPECTIVE.json` and change `status` from `not_evaluated` to `completed`. If the task is read-only or stops before a file can be written, summarize the same facts in the answer. Do not invent a successful check to complete the record.
+When project documentation writes are authorized, complete the scaffold at `docs/factory/RETROSPECTIVE.json` from observed facts. Mark the retrospective `completed` once its outcome is known, keeping its outcome distinct from workflow status. The workflow becomes `completed` only after final acceptance; a genuinely blocked attempt can have a completed retrospective and a blocked product/workflow. For read-only work, retain the same facts in chat context. Do not invent a successful check or use the retrospective to close an intermediate stage.
 
 - `run_id`: unique stable identifier for this attempt; `project_ref`: a non-sensitive alias that stays the same across runs of the same project. Do not use an absolute path, Bundle ID, customer name, or secret.
 - `skill_revision` and `project_revision`: actual version/commit, or `unknown` with a reason. `product_verdict` is the review result, not proof that the retrospective passed.

@@ -31,6 +31,8 @@ REQUIRED_KEYS = (
     "core_loop",
     "scope",
 )
+WORKFLOW_STATE_TEMPLATE = "docs/factory/WORKFLOW_STATE.json.tmpl"
+COMMON_TEMPLATES = {WORKFLOW_STATE_TEMPLATE}
 SCOPE_TEMPLATES = {
     "discovery": {
         "docs/factory/RETROSPECTIVE.json.tmpl",
@@ -42,6 +44,13 @@ SCOPE_TEMPLATES = {
         "docs/product/MARKET_EVIDENCE.md.tmpl",
         "docs/product/PRODUCT_BRIEF.md.tmpl",
         "docs/product/DIFFERENTIATION.md.tmpl",
+    },
+    "prototype": {
+        "docs/factory/RETROSPECTIVE.json.tmpl",
+        "docs/product/MARKET_EVIDENCE.md.tmpl",
+        "docs/product/PRODUCT_BRIEF.md.tmpl",
+        "docs/product/DIFFERENTIATION.md.tmpl",
+        "docs/product/PROTOTYPE_REVIEW.md.tmpl",
     },
     "mvp": {
         "docs/factory/RETROSPECTIVE.json.tmpl",
@@ -101,7 +110,10 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument(
         "--force",
         action="store_true",
-        help="Replace existing rendered documents. Use only intentionally.",
+        help=(
+            "Replace existing rendered documents, preserving workflow state. "
+            "Use only intentionally."
+        ),
     )
     parser.add_argument(
         "--dry-run",
@@ -220,7 +232,7 @@ def render_documents(
         print(error, file=sys.stderr)
         return 2
 
-    allowed = SCOPE_TEMPLATES[str(config["scope"]).strip()]
+    allowed = SCOPE_TEMPLATES[str(config["scope"]).strip()] | COMMON_TEMPLATES
     templates = [
         source
         for source in sorted(TEMPLATE_ROOT.glob("docs/**/*.tmpl"))
@@ -252,7 +264,10 @@ def render_documents(
     for source, content in rendered_documents:
         relative = source.relative_to(TEMPLATE_ROOT)
         destination = project / Path(str(relative)[: -len(".tmpl")])
-        if destination.exists() and not force:
+        # Re-rendering document scaffolds must not discard a pending decision or
+        # the conversation's accumulated workflow history.
+        preserve_state = relative.as_posix() == WORKFLOW_STATE_TEMPLATE
+        if destination.exists() and (preserve_state or not force):
             skipped.append(destination)
             continue
         planned.append((destination, content))

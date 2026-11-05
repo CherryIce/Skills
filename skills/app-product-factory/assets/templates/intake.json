@@ -7,6 +7,14 @@
   "core_loop": "[填写从输入到耐久输出的完整闭环]",
   "durable_output": "[填写用户可保留或交付的输出]",
   "scope": "mvp",
+  "delivery_target": "[填写最终产品与交付边界；对外发布、上传或提审需具体授权]",
+  "requested_deliverable": "[填写当前阶段产出；产出后保持同一聊天等待确认或修改，确认即进入明确的下一任务]",
+  "approved_baseline": "[填写已选方案/版本或明确制作指令；尚未敲定则标明假设，不将模板视为授权]",
+  "first_release_scope": [],
+  "deferred_scope": [],
+  "open_decisions": [],
+  "prototype_fidelity": null,
+  "mocked_capabilities": [],
   "platform": "Flutter，iOS 与 Android；App Store 单独评估 iOS",
   "launch_regions": [
     "[填写首发国家或地区]"

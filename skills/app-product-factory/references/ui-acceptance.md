@@ -1,6 +1,8 @@
 # UI and interaction acceptance
 
-Use for product design, Flutter MVP delivery, and UI-focused audits. The goal is a clear, original interface that keeps the product's core task usable under realistic content and device constraints. Do not copy a reference app's distinctive layout or style.
+Use for product design, interactive prototypes, Flutter MVP delivery, and UI-focused audits. The goal is a clear, original interface that keeps the product's core task usable under realistic content and device constraints. Do not copy a reference app's distinctive layout or style.
+
+For prototypes, inspect the chosen preview surfaces and declared fidelity using [prototype-delivery.md](prototype-delivery.md). Apply native installation, icon, cold-launch, and onboarding checks only when those experiences are part of the requested deliverable. Keep visual direction, working interactions, and real-service success as separate acceptance conclusions.
 
 ## Design before implementation
 

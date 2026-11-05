@@ -27,6 +27,8 @@ For a scrollable page, let the scroll viewport use the available screen instead 
 
 ## Vertical-slice order
 
+Use the following order for a newly generated MVP. For an existing product, start from its current capabilities and the requested change; retain working branding, launch, and onboarding unless changing them is part of the task. For a Flutter prototype, follow the selected fidelity in [prototype-delivery.md](prototype-delivery.md); native product defaults are not extra prerequisites for an interaction-only preview.
+
 1. domain model and repository boundary;
 2. original App Icon source plus native launch configuration;
 3. first-run onboarding state, skip/complete persistence, replay, and existing-user migration when applicable;
@@ -55,7 +57,7 @@ Automated widget tests should cover the actual interaction sequence for new rout
 
 Add focused tests for system-following preferences and scroll-end reachability when those surfaces exist. Verify that Chinese system locales resolve to the supported Chinese localization, another compatible supported locale resolves correctly, and an unsupported device locale resolves to English; no locale or theme override is stored before an explicit choice; a saved override survives relaunch; returning to “follow system” clears it. For scrollable screens, verify the final interactive element can be brought above the current bottom system inset without a permanent blank band consuming the initial viewport. Widget tests do not replace rendered checks on gesture-navigation and non-gesture devices.
 
-Add focused first-run tests for a clean install, skip, completion, relaunch, replay, back navigation, state-write failure, supported locales, both appearances, large text, and the smallest supported screen. When an existing product gains onboarding, cover the chosen migration for existing data. Inspect cold launch and the installed App Icon on each generated platform; a widget test cannot verify native pre-Flutter presentation or launcher masking.
+When first-run behavior is part of the implementation, add focused tests for a clean install, skip, completion, relaunch, replay, back navigation, state-write failure, supported locales, both appearances, large text, and the smallest supported screen. When an existing product gains onboarding, cover the chosen migration for existing data. Inspect cold launch and the installed App Icon on each generated platform; a widget test cannot verify native pre-Flutter presentation or launcher masking.
 
 Run the visual acceptance cases in [ui-acceptance.md](ui-acceptance.md) on rendered screens. Recheck affected screens after fixes; a screenshot taken before the last UI change is stale evidence.
 
