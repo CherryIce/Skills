@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased
+
+- Add `majia-ios-release` and `majia-android-release` with read-only preflight examples, cloud build recovery and artifact checks. Both rely on the release tools in a complete majia checkout.
+- Update `app-store-release-kit` to collect local store assets, review notes and verified Android bundles in a new desktop folder. Resolve apps from the caller's project and include the offline AAB checks in the installed skill.
+- Document the separate real-device recording and MP4 conversion step for a first iOS review. Align standard Google Play phone and tablet screenshot checks with the 2.3 aspect ratio limit.
+- Document new-computer installation. `app-product-factory` and `post-build-cleanup` are unchanged.
+
 ## v1.10.0 — 2026-11-05
 
 - Upgrade `app-product-factory` from one-turn activation to a continuous same-chat product workflow through accepted final delivery, with explicit pause/cancel handling.

@@ -7,13 +7,34 @@ Reusable Codex skills published by CherryIce.
 | Skill | Description | Invocation |
 | --- | --- | --- |
 | `app-product-factory` | Continuous product planning, interactive prototypes, confirmation/revision loops, Flutter delivery, and evidence-based review | `$app-product-factory` |
-| `app-store-release-kit` | App Store and Google Play listing assets, real-app screenshots, and bilingual website and privacy drafts for one app | `$app-store-release-kit` |
+| `app-store-release-kit` | Prepare store assets and a bilingual website, or organize one app’s iOS and Android review materials on the desktop | `$app-store-release-kit` |
+| `majia-ios-release` | Check iOS signing, build and verify an IPA, or upload an authorized build to App Store Connect from the majia project | `$majia-ios-release` |
+| `majia-android-release` | Check Android signing, build and verify a signed AAB, or resume a majia cloud build | `$majia-android-release` |
 | `post-build-cleanup` | Remove disposable project build caches after validation while preserving source, dependencies, deliverables, and evidence | `$post-build-cleanup` |
 | `figma-design-doc` | Turn selected Figma designs into a grouped Word link directory using a supplied reference or the bundled template, then audit page, state, version, and link coverage | `$figma-design-doc` |
 
 ## Install with Codex
 
-Ask the built-in skill installer to install the skill from this repository:
+On a new computer, choose the skills you need. If your complete
+[majia checkout](https://github.com/use032026/majia) already provides
+`app-store-release-kit`, `majia-ios-release` and `majia-android-release` under
+`.codex/skills/`, use those copies and install only missing skills.
+For desktop packaging, check for `scripts/package_review_materials.py`
+inside the release kit.
+
+For a fresh setup without local copies, paste this request into Codex.
+
+```text
+$skill-installer
+请从 CherryIce/Skills 的 main 分支安装以下五个技能，跳过已有同名目录，列出安装路径。
+skills/app-product-factory
+skills/post-build-cleanup
+skills/app-store-release-kit
+skills/majia-ios-release
+skills/majia-android-release
+```
+
+To install an individual skill, use the corresponding URL below.
 
 ```text
 $skill-installer
@@ -23,6 +44,12 @@ https://github.com/CherryIce/Skills/tree/main/skills/app-product-factory
 
 Install app-store-release-kit from:
 https://github.com/CherryIce/Skills/tree/main/skills/app-store-release-kit
+
+Install majia-ios-release from:
+https://github.com/CherryIce/Skills/tree/main/skills/majia-ios-release
+
+Install majia-android-release from:
+https://github.com/CherryIce/Skills/tree/main/skills/majia-android-release
 
 Install post-build-cleanup from:
 https://github.com/CherryIce/Skills/tree/main/skills/post-build-cleanup
@@ -53,6 +80,10 @@ python3 ~/.codex/skills/.system/skill-installer/scripts/install-skill-from-githu
 
 python3 ~/.codex/skills/.system/skill-installer/scripts/install-skill-from-github.py \
   --repo CherryIce/Skills \
+  --path skills/majia-ios-release skills/majia-android-release
+
+python3 ~/.codex/skills/.system/skill-installer/scripts/install-skill-from-github.py \
+  --repo CherryIce/Skills \
   --path skills/post-build-cleanup
 
 python3 ~/.codex/skills/.system/skill-installer/scripts/install-skill-from-github.py \
@@ -60,8 +91,9 @@ python3 ~/.codex/skills/.system/skill-installer/scripts/install-skill-from-githu
   --path skills/figma-design-doc
 ```
 
-To install the immutable `v1.10.0` release instead of the latest `main` branch,
-add `--ref v1.10.0` to any command. For example:
+Use `main` for the two majia skills and desktop review packaging. The earlier
+`v1.10.0` tag predates these additions. This command installs the version of
+`app-product-factory` from that tag.
 
 ```bash
 python3 ~/.codex/skills/.system/skill-installer/scripts/install-skill-from-github.py \
@@ -71,6 +103,38 @@ python3 ~/.codex/skills/.system/skill-installer/scripts/install-skill-from-githu
 ```
 
 The installer refuses to overwrite an existing skill directory. Back up and remove or rename an older installation before reinstalling.
+
+## Using the majia release skills
+
+The two release skills guide Codex through the tools in the complete
+[majia repository](https://github.com/use032026/majia). Open that project in
+Codex and check for the launchers, `.github/scripts/` and packaging guides.
+Copying only `apps/` or installing a skill leaves out those tools.
+
+- [iOS setup](https://github.com/use032026/majia/blob/main/docs/ios-packaging.md)
+  requires macOS, Xcode command line tools, Python 3.9+, Ruby 3 and OpenSSL 3.
+  Uploading a build to App Store Connect leaves review submission separate.
+- [Android setup](https://github.com/use032026/majia/blob/main/docs/android-packaging.md)
+  requires Python 3.9+, a JDK and bundletool. The workflow produces a signed AAB
+  and verification evidence without uploading to Google Play.
+- Both use Git and an authorized GitHub CLI session for remote operations.
+  Check that both fetch and push URLs for `origin` point to `use032026/majia`.
+  Start with a read-only check. Only configure credentials, push, build or
+  upload when the user has authorized those actions.
+
+```text
+$majia-ios-release 只读预检 apps/example 的 iOS 签名和 ASC 构建号，不配置、不构建、不推送、不上传。
+$majia-android-release 只读检查 apps/example 的 Android 签名与云构建条件，不创建密钥、不推送、不构建。
+```
+
+For [desktop review materials](skills/app-store-release-kit/references/desktop-review.md),
+run the release kit from the target project. It uses local assets and reports
+missing items. A first-review demo starts with a person's recording on a physical
+iPhone. Convert the supplied recording separately to MP4 and retain the original.
+
+```text
+$app-store-release-kit 整理 apps/example 的审核材料到桌面，核对版本和缺项。不要上传或提审。
+```
 
 ## App Product Factory continuous workflow
 
@@ -154,7 +218,9 @@ and retained products, including `Index.noindex/Build/Products`.
 
 - Codex with the built-in `skill-installer` skill, or Python 3 for direct installation.
 - Flutter and Dart when the selected workflow includes implementation or quality gates.
-- Pillow for release-kit screenshot rendering and image validation.
+- Python 3.9+ and Pillow for release-kit image checks. Desktop packaging
+  reads YAML via PyYAML or Ruby and uses `python-docx` to turn text into Word
+  notes. Install a JDK and bundletool to verify a standalone Android bundle.
 - macOS and Xcode for iOS build/archive evidence.
 - Network access for current product research and official App Store policy verification.
 - Python 3 and Git for the cleanup helper; its behavior tests use temporary fixture projects.
@@ -200,6 +266,12 @@ skills/
 │   ├── assets/
 │   ├── references/
 │   └── scripts/
+├── majia-ios-release/
+│   ├── SKILL.md
+│   └── agents/
+├── majia-android-release/
+│   ├── SKILL.md
+│   └── agents/
 ├── post-build-cleanup/
 │   ├── SKILL.md
 │   ├── agents/

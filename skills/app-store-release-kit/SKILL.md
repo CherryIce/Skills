@@ -1,6 +1,6 @@
 ---
 name: app-store-release-kit
-description: Generate or refresh one app's App Store and Google Play screenshots, shared English listing copy, bilingual Chinese-English static website, and bilingual HTML privacy policy from repository evidence. Use for repeatable release-material work in an apps directory; do not use for uploading, publishing, or submitting without an explicit request.
+description: Assemble an app's iOS and Android review materials on the Desktop by project name or path. Use for 整理审核材料、桌面提审资料, or for generating and refreshing App Store and Google Play screenshots, listing copy, a bilingual website, and privacy policy from repository evidence. Do not upload, publish, or submit without an explicit request.
 ---
 
 # App Store Release Kit
@@ -18,6 +18,10 @@ release_kit_skill_root="${CODEX_HOME:-$HOME/.codex}/skills/app-store-release-kit
 
 For a project-local copy, set `release_kit_skill_root` to that copy's absolute
 directory instead. Run the commands below from the target app's repository root.
+
+For a request to organize desktop review materials for a named project, use the
+[desktop review workflow](references/desktop-review.md). For requests to create
+or refresh the underlying store assets and website, continue below.
 
 ## Boundaries
 
